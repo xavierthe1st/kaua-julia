@@ -907,7 +907,14 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
           if (reg && typeof reg.update === 'function') reg.update();
         }).catch(() => {});
       });
@@ -1702,10 +1709,10 @@
       'Eu conhecendo seus pais 💜',
       'Entrada da sua festa',
       'Depois da festa',
-      'Nosso momento juntos,
-      'o cabelo incrível puxando toda a atenção',
+      'Nosso momento juntos',
+      'O cabelo incrível chamando toda a atenção',
       'Meu lugar favorito',
-      'Minha foto favorita💫'
+      'Minha foto favorita 💫'
     ];
 
     const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1', '-rotate-1', 'rotate-1', 'rotate-0'];
@@ -1784,7 +1791,7 @@
       mediaContainer.appendChild(img);
 
       const label = document.createElement('p');
-      label.className = 'mt-2.5 sm:mt-3 text-center romantic-title font-bold text-purple-950 text-lg sm:text-2xl leading-none';
+      label.className = 'mt-2.5 sm:mt-3 text-center romantic-title font-bold text-purple-950 text-lg sm:text-2xl leading-snug';
       label.textContent = caption;
 
       card.appendChild(mediaContainer);
