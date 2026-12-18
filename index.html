@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Minha Princesa, Julia 💜✨ — Kauã &amp; Julia</title>
+  <meta name="description" content="Uma história mágica feita com todo o meu amor para Minha Princesa, Julia — Kauã.">
+
+  <!-- Configurações PWA (Virar Aplicativo Nativo no iOS e Android) -->
+  <meta name="theme-color" content="#f3e8ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kauã &amp; Julia">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <!-- Google Fonts: Dancing Script (títulos fofos e românticos) & Quicksand (textos delicados) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            title: ['Dancing Script', 'cursive'],
+            serif: ['Dancing Script', 'cursive'],
+            sans: ['Quicksand', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            corona: {
+              lavender: '#f3e8ff',
+              lilac: '#e9d5ff',
+              orchid: '#c084fc',
+              royal: '#9333ea',
+              sky: '#e0f2fe',
+              babyblue: '#dbeafe',
+              celeste: '#93c5fd',
+              azure: '#60a5fa',
+              sunlight: '#fde68a',
+              gold: '#fbbf24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Fundo crepuscular pastel estilo Rapunzel / Corona */
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, #f5ebff 0%, #e4f1fe 38%, #f3e8ff 72%, #dbeafe 100%);
+      background-attachment: fixed;
+      color: #3b2358;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Títulos bonitinhos e delicados */
+    .romantic-title {
+      font-family: 'Dancing Script', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    /* Canvas de lanternas flutuantes ao fundo */
+    #lanternCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Cartões translúcidos em tons pastéis */
+    .pastel-glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(216, 180, 254, 0.68);
+      box-shadow: 0 14px 38px -10px rgba(147, 51, 234, 0.13), 0 4px 16px -4px rgba(96, 165, 250, 0.14);
+    }
+
+    .pastel-card-blue {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(224, 242, 254, 0.8));
+      border: 1.5px solid rgba(147, 197, 253, 0.65);
+      box-shadow: 0 10px 30px -8px rgba(96, 165, 250, 0.18);
+    }
+
+    .pastel-card-purple {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(243, 232, 255, 0.84));
+      border: 1.5px solid rgba(192, 132, 252, 0.55);
+      box-shadow: 0 10px 30px -8px rgba(147, 51, 234, 0.16);
+    }
+
+    /* Brilho dourado do Sol de Corona e das lanternas */
+    .sun-glow {
+      filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.75));
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    @keyframes spinGentle {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseBalloon {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.55)); }
+      50% { filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.95)); }
+    }
+
+    @keyframes sunBurstAppear {
+      0% { transform: translate(-50%, -50%) scale(0.15) rotate(-40deg); opacity: 0; }
+      65% { transform: translate(-50%, -50%) scale(1.12) rotate(8deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-sun-spin {
+      animation: spinGentle 36s linear infinite;
+    }
+
+    .sun-formed-anim {
+      animation: sunBurstAppear 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Palco crepuscular onde os 7 balões voam e formam o Sol */
+    .corona-night-sky {
+      background: radial-gradient(circle at 50% 35%, #4c2a85 0%, #312363 48%, #1e2756 100%);
+      box-shadow: inset 0 0 60px rgba(192, 132, 252, 0.25), 0 18px 40px -12px rgba(88, 28, 135, 0.38);
+    }
+
+    .flying-balloon-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: pulseBalloon 2.6s ease-in-out infinite;
+      transition: opacity 0.5s ease;
+      will-change: left, top, transform;
+    }
+
+    .flying-balloon-btn.is-lit {
+      filter: drop-shadow(0 0 22px rgba(254, 240, 138, 1)) drop-shadow(0 0 38px rgba(251, 191, 36, 0.9)) !important;
+      animation: none;
+    }
+
+    /* Polaroids românticas */
+    .polaroid-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fdfaff 100%);
+      padding: 0.55rem 0.55rem 1.05rem 0.55rem;
+      border-radius: 1.1rem;
+      border: 1.5px solid rgba(233, 213, 255, 0.9);
+      box-shadow: 0 12px 26px -8px rgba(107, 33, 168, 0.15), 0 0 0 1px rgba(253, 230, 138, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 640px) {
+      .polaroid-card {
+        padding: 0.75rem 0.75rem 1.3rem 0.75rem;
+      }
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 20px 36px -10px rgba(147, 51, 234, 0.25);
+    }
+
+    /* Botão fujão impossível de clicar */
+    #noBtn {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: left 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Scrollbar delicada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3e8ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #c084fc, #93c5fd);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-900">
+
+  <!-- Canvas de fundo: Céu crepuscular pastel com lanternas flutuantes de Enrolados -->
+  <canvas id="lanternCanvas" aria-hidden="true"></canvas>
+
+  <!-- Canvas de comemoração (lançado ao clicar em SIM na pergunta final) -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50 hidden" aria-hidden="true"></canvas>
+
+  <!-- Áudio principal (carrega ./musica.mp3 quando publicado no GitHub ou testado localmente) -->
+  <audio id="bgAudio" src="./musica.mp3" loop preload="auto"></audio>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TELA INICIAL DE BOAS-VINDAS (ENVELOPE REAL DE CORONA / RAPUNZEL)    -->
+  <!-- ===================================================================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-700" style="background: linear-gradient(145deg, rgb(243, 232, 255) 0%, rgb(219, 234, 254) 50%, rgb(237, 233, 254) 100%);">
+    <!-- Brilhos decorativos suaves -->
+    <div class="absolute top-10 left-10 w-56 h-56 rounded-full bg-purple-300/30 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 rounded-full bg-sky-300/35 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-amber-200/30 blur-3xl pointer-events-none"></div>
+
+    <div class="pastel-glass relative max-w-md w-full rounded-3xl p-7 sm:p-9 text-center overflow-hidden">
+      <!-- Detalhe de borda superior dourada/lilás -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-300 via-amber-300 to-purple-400"></div>
+
+      <!-- Brasão do Sol de Corona (Rapunzel) em SVG -->
+      <div class="mx-auto mb-5 w-24 h-24 flex items-center justify-center relative">
+        <div class="absolute inset-0 rounded-full bg-amber-200/45 blur-xl"></div>
+        <svg class="w-24 h-24 sun-glow animate-sun-spin" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sol Real de Corona">
+          <g fill="#fbbf24" stroke="#f59e0b" stroke-width="1.2">
+            <path d="M60 4 L65 29 L55 29 Z"></path>
+            <path d="M60 116 L65 91 L55 91 Z"></path>
+            <path d="M4 60 L29 65 L29 55 Z"></path>
+            <path d="M116 60 L91 65 L91 55 Z"></path>
+            <path d="M20.4 20.4 L41 34 L34 41 Z"></path>
+            <path d="M99.6 99.6 L79 86 L86 79 Z"></path>
+            <path d="M99.6 20.4 L86 41 L79 34 Z"></path>
+            <path d="M20.4 99.6 L34 79 L41 86 Z"></path>
+          </g>
+          <g fill="#fde68a" opacity="0.95">
+            <path d="M81 10 C77 22, 72 26, 70 35 L64 32 C69 24, 73 18, 81 10 Z"></path>
+            <path d="M110 39 C98 43, 94 48, 85 50 L88 56 C96 51, 102 47, 110 39 Z"></path>
+            <path d="M110 81 C98 77, 94 72, 85 70 L88 64 C96 69, 102 73, 110 81 Z"></path>
+            <path d="M81 110 C77 98, 72 94, 70 85 L64 88 C69 96, 73 102, 81 110 Z"></path>
+            <path d="M39 110 C43 98, 48 94, 50 85 L56 88 C51 96, 47 102, 39 110 Z"></path>
+            <path d="M10 81 C22 77, 26 72, 35 70 L32 64 C24 69, 18 73, 10 81 Z"></path>
+            <path d="M10 39 C22 43, 26 48, 35 50 L32 56 C24 51, 18 47, 10 39 Z"></path>
+            <path d="M39 10 C43 22, 48 26, 50 35 L56 32 C51 24, 47 18, 39 10 Z"></path>
+          </g>
+          <circle cx="60" cy="60" r="24" fill="url(#coronaCenter)" stroke="#f59e0b" stroke-width="2"></circle>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="#fef3c7" stroke-width="1.2" stroke-dasharray="3 3"></circle>
+          <defs>
+            <radialGradient id="coronaCenter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) scale(24)">
+              <stop offset="0%" stop-color="#fef08a"></stop>
+              <stop offset="65%" stop-color="#fbbf24"></stop>
+              <stop offset="100%" stop-color="#f59e0b"></stop>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-purple-100/90 text-purple-700 border border-purple-200 mb-3">
+        ✨ De Kauã para Julia ✨
+      </span>
+
+      <h1 class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950 leading-tight mb-2">
+        Para Minha Princesa, Julia
+      </h1>
+
+      <p class="text-sm sm:text-base text-purple-800/85 font-semibold mb-7">
+        Uma surpresa feita com todo o meu amor — Kauã
+      </p>
+
+      <button id="openStoryBtn" type="button" class="w-full py-3.5 px-6 rounded-2xl font-bold text-base text-white shadow-lg shadow-purple-400/30 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5" style="background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #60a5fa 100%);">
+        <span>Abrir Nossa História</span>
+        <svg class="w-5 h-5 text-amber-200" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"></path>
+        </svg>
+      </button>
+
+      <p class="mt-4 text-xs text-purple-700/75 font-semibold flex items-center justify-center gap-1.5">
+        <span>🎵</span> Aumente o som para ouvir nossa música
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. BARRA SUPERIOR FLUTUANTE (PLAYER DE MÚSICA + BOTÃO VIRAR APP)       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 px-3 pt-3 pb-1">
+    <div class="max-w-4xl mx-auto pastel-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Player de música -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="musicToggleBtn" type="button" aria-label="Tocar ou pausar música" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-md transition-transform active:scale-95" style="background: linear-gradient(135deg, #c084fc, #60a5fa);">
+          <svg id="iconPlay" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path>
+          </svg>
+          <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"></path>
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="musicEqualizer" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+            <p class="text-xs sm:text-sm font-bold text-purple-950 truncate">The Last Day — Moby</p>
+          </div>
+          <p id="musicStatusText" class="text-[11px] text-purple-700/80 font-medium truncate">Música pausada</p>
+        </div>
+      </div>
+
+      <!-- Botão Virar App (PWA) -->
+      <button id="installAppBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-purple-900 bg-gradient-to-r from-purple-100 via-amber-50 to-sky-100 border border-purple-300/80 shadow-sm hover:shadow transition-all active:scale-95">
+        <span>📱</span>
+        <span>Virar App</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL                                                    -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-20 space-y-16 sm:space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- 3. HERO & TEMPORIZADOR EM TEMPO REAL (22/05/2026 às 21:04)          -->
+    <!-- =================================================================== -->
+    <section class="text-center pt-3">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-purple-200 shadow-sm text-xs font-bold text-purple-800 mb-3">
+        <span>☀️</span>
+        <span>De Kauã para Julia ✨ • Desde 22/05/2026 às 21:04</span>
+        <span>💜</span>
+      </div>
+
+      <h2 class="romantic-title text-5xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-sky-500 py-2 leading-tight">
+        Minha Princesa
+      </h2>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base font-medium text-purple-900/85 mt-1 mb-8">
+        Cada segundo ao seu lado, Julia, ilumina a minha vida como um céu inteiro de lanternas douradas.
+      </p>
+
+      <!-- Temporizador em Tempo Real -->
+      <div class="pastel-glass rounded-3xl p-5 sm:p-7 max-w-3xl mx-auto">
+        <p id="timerHeadingLabel" class="text-xs font-bold uppercase tracking-widest text-purple-700/80 mb-4">Nosso tempo juntos desde que nos conhecemos</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-3.5">
+          <!-- Meses -->
+          <div class="pastel-card-purple rounded-2xl p-3.5 text-center">
+            <span id="cntMonths" class="block romantic-title text-4xl sm:text-5xl font-bold text-purple-800">0</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600/85">Meses</span>
+          </div>
+          <!-- Dias -->
+          <div class="pastel-card-blue rounded-2xl p-3.5 text-center">
+            <span id="cntDays" class="block romantic-title text-4xl sm:text-5xl font-bold text-sky-700">0</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700/85">Dias</span>
+          </div>
+          <!-- Horas -->
+          <div class="pastel-card-purple rounded-2xl p-3.5 text-center">
+            <span id="cntHours" class="block romantic-title text-4xl sm:text-5xl font-bold text-purple-800">00</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600/85">Horas</span>
+          </div>
+          <!-- Minutos -->
+          <div class="pastel-card-blue rounded-2xl p-3.5 text-center">
+            <span id="cntMinutes" class="block romantic-title text-4xl sm:text-5xl font-bold text-sky-700">00</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700/85">Minutos</span>
+          </div>
+          <!-- Segundos -->
+          <div class="col-span-2 sm:col-span-1 rounded-2xl p-3.5 text-center border border-amber-300/80 bg-gradient-to-br from-amber-50/90 via-purple-50/90 to-sky-50/90 shadow-sm">
+            <span id="cntSeconds" class="block romantic-title text-4xl sm:text-5xl font-bold text-amber-600">00</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700/85">Segundos</span>
+          </div>
+        </div>
+
+        <!-- Selo com total de dias juntos -->
+        <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-100/90 via-white/90 to-sky-100/90 border border-purple-200/80 text-xs sm:text-sm font-bold text-purple-900">
+          <span>✨</span>
+          <span id="totalDaysBadge">Iluminando a minha vida desde 22/05/2026 às 21:04</span>
+          <span>✨</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Decorativo Sol de Corona -->
+    <div class="flex items-center justify-center gap-4" aria-hidden="true">
+      <div class="h-px flex-1 max-w-[120px] bg-gradient-to-r from-transparent via-purple-300 to-amber-300"></div>
+      <svg class="w-8 h-8 sun-glow text-amber-400" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="11"></circle>
+        <path d="M32 3l4 13h-8L32 3zm0 58l4-13h-8l4 13zM3 32l13 4v-8L3 32zm58 0l-13 4v-8l13 4zM11.5 11.5l11.5 6.5-5 5-6.5-11.5zm41 41l-11.5-6.5 5-5 6.5 11.5zm0-41l-6.5 11.5-5-5 11.5-6.5zm-41 41l6.5-11.5 5 5-11.5 6.5z"></path>
+      </svg>
+      <div class="h-px flex-1 max-w-[120px] bg-gradient-to-l from-transparent via-sky-300 to-amber-300"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. CARTA DE ABERTURA (SEM ASPAS)                                    -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="openingLetterTitle">
+      <div class="pastel-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-200/35 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-sky-200/40 blur-2xl pointer-events-none"></div>
+
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-xl">💌</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-600">De Kauã para Julia</span>
+              <h3 id="openingLetterTitle" class="romantic-title text-3xl sm:text-4xl font-bold text-purple-950">
+                Para o Amor da Minha Vida
+              </h3>
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed text-purple-950/90 font-semibold">
+            Meu amooor! Quero dizer que sou extremamente grato e feliz por ter você comigo todos os dias. Pra mim, qualquer demonstração de amor ainda seria falha pra tentar dizer o tanto que eu te amo! Te agradeço pela sua companhia que melhora os meus dias e me faz me sentir muito melhor.
+          </p>
+
+          <div class="mt-6 flex items-center justify-end gap-2 text-xl sm:text-2xl romantic-title font-bold text-purple-700">
+            <span>Com todo amor, Kauã</span>
+            <span class="text-base">💜</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. NOSSA LINHA DO TEMPO (6 MARCOS — SEM NENHUMA ASPA)               -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="timelineTitle">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200 mb-2">
+          Nossos Capítulos
+        </span>
+        <h3 id="timelineTitle" class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950">
+          Nossa Linha do Tempo
+        </h3>
+        <p class="text-sm sm:text-base font-medium text-purple-800/80 mt-1">
+          Os momentos que construíram a nossa história até aqui
+        </p>
+      </div>
+
+      <div class="relative max-w-3xl mx-auto">
+        <!-- Linha vertical pastel central/lateral -->
+        <div class="absolute left-5 sm:left-1/2 top-2 bottom-2 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-purple-300 via-amber-300 to-sky-300"></div>
+
+        <div class="space-y-8">
+          <!-- Marco 1: 04/06 - Primeiro beijo -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="sm:w-1/2 sm:pr-8 pl-12 sm:pl-0 sm:text-right w-full">
+              <div class="pastel-card-purple rounded-2xl p-5">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-purple-200/80 text-purple-900 mb-2">04/06</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-1">Primeiro beijo</h4>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Estávamos no show de Natanzinho na exposição, juntos abraçados com nossos amigos
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-amber-300 border-4 border-white shadow-md flex items-center justify-center text-base">
+              💋
+            </div>
+            <div class="hidden sm:block sm:w-1/2 sm:pl-8"></div>
+          </div>
+
+          <!-- Marco 2: 04/06 - Primeira vez que nos vimos -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="hidden sm:block sm:w-1/2 sm:pr-8"></div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-purple-400 border-4 border-white shadow-md flex items-center justify-center text-base">
+              ✨
+            </div>
+            <div class="sm:w-1/2 sm:pl-8 pl-12 w-full">
+              <div class="pastel-card-blue rounded-2xl p-5">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-sky-200/80 text-sky-900 mb-2">04/06</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-1">Primeira vez que nos vimos</h4>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Foi no mesmo show do primeiro beijo kkkkkkk. Você estava muito tímida
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marco 3: 02/07 - Primeiro EU te amo -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="sm:w-1/2 sm:pr-8 pl-12 sm:pl-0 sm:text-right w-full">
+              <div class="pastel-card-purple rounded-2xl p-5">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-purple-200/80 text-purple-900 mb-2">02/07</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-1">Primeiro EU te amo</h4>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Você me ensinou que <strong class="text-purple-700 font-bold">Eu te amo</strong> é melhor do que <span class="text-sky-700 font-bold">te amo</span>, daí pra frente eu sempre digo todos os dias da forma correta
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-400 border-4 border-white shadow-md flex items-center justify-center text-base">
+              💜
+            </div>
+            <div class="hidden sm:block sm:w-1/2 sm:pl-8"></div>
+          </div>
+
+          <!-- Marco 4: 05/07 - Primeiro afastamento -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="hidden sm:block sm:w-1/2 sm:pr-8"></div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-sky-300 to-indigo-400 border-4 border-white shadow-md flex items-center justify-center text-base">
+              🌧️
+            </div>
+            <div class="sm:w-1/2 sm:pl-8 pl-12 w-full">
+              <div class="pastel-card-blue rounded-2xl p-5">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-sky-200/80 text-sky-900 mb-2">05/07</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-1">Primeiro afastamento</h4>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Um dos piores momentos do meu ano
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marco 5: 08/07 - Primeiro presente -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="sm:w-1/2 sm:pr-8 pl-12 sm:pl-0 sm:text-right w-full">
+              <div class="pastel-card-purple rounded-2xl p-5">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-200/80 text-amber-900 mb-2">08/07</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-0.5">Primeiro presente</h4>
+                <p class="text-xs font-bold text-purple-600 mb-2">Uma cartinha e um livro de romance</p>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Era meu livro de romance favorito, <strong class="text-purple-800 font-bold">Noites Brancas</strong>, te entreguei após a nossa discussão, foi como um presente de desculpas
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-purple-400 border-4 border-white shadow-md flex items-center justify-center text-base">
+              📖
+            </div>
+            <div class="hidden sm:block sm:w-1/2 sm:pl-8"></div>
+          </div>
+
+          <!-- Marco 6: 12/10 - Nossa valsa juntos -->
+          <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+            <div class="hidden sm:block sm:w-1/2 sm:pr-8"></div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-sky-400 border-4 border-white shadow-md flex items-center justify-center text-base">
+              👑
+            </div>
+            <div class="sm:w-1/2 sm:pl-8 pl-12 w-full">
+              <div class="pastel-card-blue rounded-2xl p-5 border-amber-300/80">
+                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-200/85 text-amber-950 mb-2">12/10</span>
+                <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-1">Nossa valsa juntos</h4>
+                <p class="text-sm sm:text-base font-medium text-purple-900/90 leading-relaxed">
+                  Foi no seu aniversário, um dos nossos momentos mais bonitos juntos, participar de um dia incrível dedicado apenas a você é muito importante pra mim
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SEÇÃO INTERATIVA: 7 BALÕES VOANDO QUE SE JUNTAM FORMANDO O SOL   -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="flyingBalloonsTitle">
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/80 mb-2">
+          🏮 Céu Mágico de Corona
+        </span>
+        <h3 id="flyingBalloonsTitle" class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950">
+          7 Coisas Que Eu Amo e Admiro em Você
+        </h3>
+        <p class="text-sm sm:text-base font-medium text-purple-800/85 mt-1 max-w-xl mx-auto">
+          Toque em cada balão iluminado que está voando pelo céu para revelar meus motivos — até todos formarem o nosso Sol!
+        </p>
+      </div>
+
+      <!-- Palco Interativo do Céu de Enrolados -->
+      <div id="skyStage" class="corona-night-sky relative w-full h-[550px] sm:h-[580px] rounded-3xl border-2 border-amber-300/60 overflow-hidden select-none">
+        <!-- Canvas interno de estrelas cintilantes, partículas douradas de toque e feixes de fusão -->
+        <canvas id="skyStageCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Indicador de Progresso no Topo do Céu -->
+        <div class="absolute top-4 inset-x-0 z-20 flex justify-center px-4 pointer-events-none">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-amber-200/40 text-amber-100 text-xs sm:text-sm font-bold shadow-md">
+            <span id="skyTopBadgeText">Toque nos balões flutuantes ✨ (0/7)</span>
+          </div>
+        </div>
+
+        <!-- Camada onde os 7 Balões Flutuam em Tempo Real -->
+        <div id="floatingBalloonsLayer" class="absolute inset-0 z-10"></div>
+
+        <!-- GRANDE SOL DOURADO DE CORONA (Aparece no centro quando os 7 balões se fundem!) -->
+        <div id="mergedCoronaSun" class="absolute left-1/2 top-[39%] z-20 flex-col items-center justify-center text-center px-4 w-full max-w-md pointer-events-auto hidden" style="transform: translate(-50%, -50%);">
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-amber-300/45 blur-2xl animate-pulse"></div>
+            <svg class="w-36 h-36 sm:w-44 sm:h-44 sun-glow animate-sun-spin" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Raios longos pontiagudos do Sol de Corona -->
+              <g fill="#fbbf24" stroke="#fde047" stroke-width="1">
+                <path d="M70 4 L77 35 L63 35 Z"></path>
+                <path d="M70 136 L77 105 L63 105 Z"></path>
+                <path d="M4 70 L35 77 L35 63 Z"></path>
+                <path d="M136 70 L105 77 L105 63 Z"></path>
+                <path d="M23.3 23.3 L48 40 L40 48 Z"></path>
+                <path d="M116.7 116.7 L92 100 L100 92 Z"></path>
+                <path d="M116.7 23.3 L100 48 L92 40 Z"></path>
+                <path d="M23.3 116.7 L40 92 L48 100 Z"></path>
+              </g>
+              <!-- Raios ondulados dourados intercalados -->
+              <g fill="#fde047" opacity="0.95">
+                <path d="M95 10 C90 25, 84 30, 81 41 L74 38 C80 28, 86 20, 95 10 Z"></path>
+                <path d="M130 45 C115 50, 110 56, 99 59 L102 66 C112 60, 120 54, 130 45 Z"></path>
+                <path d="M130 95 C115 90, 110 84, 99 81 L102 74 C112 80, 120 86, 130 95 Z"></path>
+                <path d="M95 130 C90 115, 84 110, 81 99 L74 102 C80 112, 86 120, 95 130 Z"></path>
+                <path d="M45 130 C50 115, 56 110, 59 99 L66 102 C60 112, 54 120, 45 130 Z"></path>
+                <path d="M10 95 C25 90, 30 84, 41 81 L38 74 C28 80, 20 86, 10 95 Z"></path>
+                <path d="M10 45 C25 50, 30 56, 41 59 L38 66 C28 60, 20 54, 10 45 Z"></path>
+                <path d="M45 10 C50 25, 56 30, 59 41 L66 38 C60 28, 54 20, 45 10 Z"></path>
+              </g>
+              <circle cx="70" cy="70" r="29" fill="url(#mergedSunCore)" stroke="#fef08a" stroke-width="2.5"></circle>
+              <circle cx="70" cy="70" r="21" fill="none" stroke="#fffbeb" stroke-width="1.3" stroke-dasharray="3 3"></circle>
+              <defs>
+                <radialGradient id="mergedSunCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(70 70) scale(29)">
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="40%" stop-color="#fef08a"></stop>
+                  <stop offset="100%" stop-color="#f59e0b"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <h4 class="romantic-title text-3xl sm:text-4xl font-bold text-amber-200 drop-shadow mt-2">
+            Você é o Meu Sol! ☀️
+          </h4>
+          <p class="text-xs sm:text-sm text-purple-100/95 font-medium mt-1 leading-relaxed">
+            Cada qualidade sua se junta e ilumina a minha vida inteira, minha princesa.
+          </p>
+
+          <!-- Bolinhas numeradas 1 a 7 para rever qualquer frase + botão repetir -->
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5" id="sunRaysSelector"></div>
+
+          <button id="resetBalloonsBtn" type="button" class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-purple-950 bg-gradient-to-r from-amber-200 via-yellow-100 to-purple-200 shadow-md hover:scale-105 active:scale-95 transition-transform">
+            <span>Soltar os balões novamente ✨</span>
+          </button>
+        </div>
+
+        <!-- Card Flutuante Translúcido na Parte Inferior do Céu mostrando a Frase Atual (SEM ASPAS) -->
+        <div class="absolute bottom-4 inset-x-3 sm:inset-x-8 z-20 flex justify-center pointer-events-none">
+          <div id="skyReasonCard" class="w-full max-w-xl rounded-2xl px-5 py-4 text-center backdrop-blur-md bg-white/90 border-2 border-amber-300/80 shadow-xl transition-all duration-300">
+            <span id="skyReasonBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-purple-700 mb-1">✨ Toque em um balão voando acima ✨</span>
+            <p id="skyReasonText" class="text-sm sm:text-lg font-bold text-purple-950 leading-snug">Cada balão guarda uma coisa que eu amo e admiro em você...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista completa revelada abaixo SOMENTE assim que o Sol se forma -->
+      <div id="allReasonsUnlockedBox" class="hidden mt-5 pastel-glass rounded-3xl p-5 sm:p-7">
+        <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-center text-purple-950 mb-4">
+          Os 7 Raios do Nosso Sol ☀️💜
+        </h4>
+        <div id="allReasonsListGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. GALERIA NOSSOS MOMENTOS (2 LADO A LADO + 7ª CENTRALIZADA)        -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="galleryTitle">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200 mb-2">
+          Nossos Registros
+        </span>
+        <h3 id="galleryTitle" class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950">
+          Nossas Memórias Favoritas
+        </h3>
+        <p class="text-sm sm:text-base font-medium text-purple-800/80 mt-1">
+          7 pedacinhos da nossa história que guardo no coração (toque para ampliar)
+        </p>
+      </div>
+
+      <!-- Grid de 2 colunas lado a lado em TODOS os tamanhos de tela + 7ª centralizada -->
+      <div id="photoGrid" class="grid grid-cols-2 gap-3 sm:gap-6 max-w-2xl mx-auto"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. QUIZ DO CASAL (5 PERGUNTAS INTERATIVAS)                          -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="quizTitle">
+      <div class="pastel-glass rounded-3xl p-6 sm:p-9">
+        <div class="text-center mb-7">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200 mb-2">
+            Desafio Real
+          </span>
+          <h3 id="quizTitle" class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950">
+            Nosso Quiz do Casal
+          </h3>
+          <p class="text-sm sm:text-base font-medium text-purple-800/80 mt-1">
+            Será que minha princesa acerta todas de primeira?
+          </p>
+        </div>
+
+        <div id="quizContainer" class="max-w-2xl mx-auto">
+          <!-- Progresso -->
+          <div class="flex items-center justify-between text-xs font-bold text-purple-800 mb-2">
+            <span id="quizStepLabel">Pergunta 1 de 5</span>
+            <span id="quizScoreLabel">Acertos: 0</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-purple-100 overflow-hidden mb-6">
+            <div id="quizProgressBar" class="h-full rounded-full bg-gradient-to-r from-purple-400 via-amber-300 to-sky-400 transition-all duration-500" style="width: 20%;"></div>
+          </div>
+
+          <!-- Pergunta Atual -->
+          <div id="quizQuestionBox" class="pastel-card-purple rounded-2xl p-5 sm:p-6">
+            <h4 id="quizQuestionText" class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950 mb-5"></h4>
+            <div id="quizOptionsList" class="space-y-3"></div>
+            <div id="quizFeedback" class="hidden mt-4 p-3.5 rounded-xl text-sm font-bold text-center"></div>
+
+            <div class="mt-5 flex justify-end">
+              <button id="quizNextBtn" type="button" class="px-5 py-2.5 rounded-xl font-bold text-sm text-white shadow-md transition-transform active:scale-95 hidden" style="background: linear-gradient(135deg, #9333ea, #60a5fa);">Próxima Pergunta →</button>
+            </div>
+          </div>
+
+          <!-- Resultado Final do Quiz -->
+          <div id="quizResultBox" class="hidden pastel-card-blue rounded-2xl p-6 sm:p-8 text-center">
+            <div class="text-4xl mb-3">👑💜✨</div>
+            <h4 id="quizResultTitle" class="romantic-title text-3xl sm:text-4xl font-bold text-purple-950 mb-2"></h4>
+            <p id="quizResultMessage" class="text-sm sm:text-base font-medium text-purple-900/85 mb-6"></p>
+            <button id="quizRestartBtn" type="button" class="px-6 py-3 rounded-xl font-bold text-sm text-purple-900 bg-white border border-purple-300 shadow-sm hover:bg-purple-50 transition-all active:scale-95">
+              Jogar Novamente 🔄
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. CARTA DE FECHAMENTO (SEM ASPAS) + PERGUNTA FINAL ("NÃO" FUJÃO)   -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="closingLetterTitle" class="space-y-8">
+      <!-- Carta de Fechamento -->
+      <div class="pastel-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-purple-300/30 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-amber-200/35 blur-2xl pointer-events-none"></div>
+
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-sky-100 border border-sky-200 flex items-center justify-center text-xl">✨</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Meu Maior Privilégio</span>
+              <h3 id="closingLetterTitle" class="romantic-title text-3xl sm:text-4xl font-bold text-purple-950">
+                Minha Bênção Todos os Dias
+              </h3>
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed text-purple-950/90 font-semibold">
+            Eu agradeço a Deus pela bênção que ele colocou em minha vida, o privilégio de te ter é algo que eu me alegro muito por ter. Espero muitooo poder compartilhar vários momentos junto de você, e que a cada vez eu te faça sentir ser mais amada, porque você merece.
+          </p>
+
+          <div class="mt-6 flex items-center justify-end gap-2 text-xl sm:text-2xl romantic-title font-bold text-purple-700">
+            <span>Para sempre seu, Kauã</span>
+            <span class="text-base">💜</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Especial da Pergunta Final (Onde o NÃO é impossível de clicar) -->
+      <div id="finalQuestionArena" class="pastel-glass rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden min-h-[340px] flex flex-col items-center justify-center">
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-purple-400 via-amber-300 to-sky-400"></div>
+
+        <div id="questionPromptContent" class="w-full max-w-xl mx-auto">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100/90 border border-amber-300 text-2xl mb-4 shadow-sm animate-float">
+            👑
+          </div>
+
+          <h3 class="romantic-title text-3xl sm:text-4xl font-bold text-purple-950 leading-snug mb-3">
+            Aceita continuar vivendo esse nosso conto de fadas comigo pra sempre?
+          </h3>
+
+          <p id="noDodgeHint" class="text-xs sm:text-sm font-bold text-purple-600 min-h-[22px] mb-6 transition-all"></p>
+
+          <!-- Área segura de fuga do botão NÃO -->
+          <div id="dodgeZone" class="relative w-full h-40 sm:h-36 rounded-2xl bg-gradient-to-br from-purple-50/80 via-white/60 to-sky-50/80 border border-purple-200/70 flex items-center justify-center p-4 overflow-hidden">
+            <!-- Botão SIM -->
+            <button id="yesForeverBtn" type="button" class="z-10 px-6 sm:px-7 py-3.5 rounded-2xl font-bold text-base sm:text-lg text-white shadow-lg shadow-purple-400/35 transition-transform duration-200 hover:scale-105 active:scale-95 mr-24 sm:mr-28" style="background: linear-gradient(135deg, #9333ea 0%, #c084fc 55%, #60a5fa 100%);">
+              Sim, pra sempre! 💜
+            </button>
+
+            <!-- Botão NÃO (Totalmente impossível de clicar no PC e no celular) -->
+            <button id="noBtn" type="button" tabindex="-1" aria-hidden="true" class="absolute px-5 py-2.5 rounded-xl font-bold text-sm text-purple-700 bg-white/95 border border-purple-300 shadow-sm select-none">
+              Não
+            </button>
+          </div>
+        </div>
+
+        <!-- Mensagem Comemorativa revelada ao clicar em SIM (SOMENTE "Minha Princesa!" sem o nome Julia) -->
+        <div id="yesCelebrationBox" class="hidden max-w-lg mx-auto py-4">
+          <div class="text-5xl mb-3">🏮💜☀️💙🏮</div>
+          <h4 class="romantic-title text-4xl sm:text-5xl font-bold text-purple-950 mb-3">
+            Minha Princesa!
+          </h4>
+          <p class="text-base sm:text-lg font-medium text-purple-900/90 leading-relaxed mb-5">
+            Eu te amo infinitamente! Que a nossa história continue brilhando cada dia mais forte, hoje e em todos os nossos próximos capítulos.
+          </p>
+          <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-200/90 via-amber-100/90 to-sky-200/90 border border-purple-300 font-bold text-purple-950 shadow-sm">
+            <span>Kauã &amp; Julia • Nosso Felizes Para Sempre</span>
+            <span>💜</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé Romântico com opção Virar App -->
+    <footer class="text-center pt-4 pb-6 text-xs sm:text-sm text-purple-800/80 space-y-3">
+      <div>
+        <button id="footerInstallAppBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-purple-900 bg-white/80 border border-purple-300 shadow-sm hover:bg-purple-50 transition">
+          <span>📱 Virar App no Celular</span>
+        </button>
+      </div>
+      <p class="romantic-title text-2xl font-bold text-purple-900">
+        Feito com todo o meu amor de Kauã para Minha Princesa, Julia 💜
+      </p>
+      <p class="font-medium">Kauã &amp; Julia • Sob a luz das lanternas desde 22/05/2026</p>
+    </footer>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL LIGHTBOX PARA AMPLIAR AS 7 FOTOS                                -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/70 backdrop-blur-md">
+    <div class="relative max-w-lg w-full bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border border-purple-200">
+      <button id="closeLightboxBtn" type="button" aria-label="Fechar foto" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-purple-700 text-white font-bold shadow-lg flex items-center justify-center hover:bg-purple-800">
+        ✕
+      </button>
+      <div id="lightboxMediaWrap" class="w-full rounded-2xl overflow-hidden bg-purple-50 flex items-center justify-center max-h-[72vh]"></div>
+      <p id="lightboxCaption" class="text-center romantic-title font-bold text-purple-950 text-2xl mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE INSTRUÇÕES PARA VIRAR APP (PWA iOS / ANDROID)                -->
+  <!-- ===================================================================== -->
+  <div id="pwaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/60 backdrop-blur-sm">
+    <div class="pastel-glass bg-white/95 max-w-md w-full rounded-3xl p-6 sm:p-7 relative shadow-2xl border border-purple-200">
+      <button id="closePwaModalBtn" type="button" aria-label="Fechar janela" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-purple-100 text-purple-800 font-bold flex items-center justify-center hover:bg-purple-200">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-200 via-amber-100 to-sky-200 border border-purple-300 flex items-center justify-center text-2xl shadow-sm">
+          👑
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Kauã &amp; Julia no Celular</span>
+          <h4 class="romantic-title text-2xl sm:text-3xl font-bold text-purple-950">Transformar em Aplicativo</h4>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm font-medium text-purple-900/85 mb-4">
+        Você pode deixar o nosso site salvo direto na tela inicial do celular com ícone próprio e em tela cheia, igual a um aplicativo:
+      </p>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <!-- Passo iPhone -->
+        <div class="pastel-card-purple rounded-2xl p-4">
+          <p class="font-bold text-purple-950 mb-1.5 flex items-center gap-1.5">
+            <span>🍎</span> No iPhone (Safari):
+          </p>
+          <ol class="list-decimal list-inside space-y-1 text-purple-900/90 font-medium">
+            <li>Toque no botão <strong>Compartilhar</strong> (quadradinho com seta para cima na barra do Safari).</li>
+            <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Passo Android -->
+        <div class="pastel-card-blue rounded-2xl p-4">
+          <p class="font-bold text-sky-950 mb-1.5 flex items-center gap-1.5">
+            <span>🤖</span> No Android (Chrome):
+          </p>
+          <ol class="list-decimal list-inside space-y-1 text-purple-900/90 font-medium">
+            <li>Toque nos <strong>3 pontinhos</strong> no canto superior direito do navegador.</li>
+            <li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button id="okPwaModalBtn" type="button" class="mt-5 w-full py-3 rounded-xl font-bold text-sm text-white shadow-md" style="background: linear-gradient(135deg, #9333ea, #60a5fa);">
+        Entendi! 💜
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS INTERATIVOS                                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    // Compatibilidade de roundRect em Canvas para navegadores mais antigos
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) {
+        this.rect(x, y, w, h);
+        return this;
+      };
+    }
+
+    // =========================================================================
+    // 1. REGISTRO SEGURO DO SERVICE WORKER (PWA) & BOTÕES VIRAR APP
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg && typeof reg.update === 'function') reg.update();
+        }).catch(() => {});
+      });
+    }
+
+    const installAppBtn = document.getElementById('installAppBtn');
+    const footerInstallAppBtn = document.getElementById('footerInstallAppBtn');
+    const pwaModal = document.getElementById('pwaModal');
+    const closePwaModalBtn = document.getElementById('closePwaModalBtn');
+    const okPwaModalBtn = document.getElementById('okPwaModalBtn');
+
+    async function handleInstallAppClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        pwaModal.classList.remove('hidden');
+        pwaModal.classList.add('flex');
+      }
+    }
+
+    installAppBtn.addEventListener('click', handleInstallAppClick);
+    if (footerInstallAppBtn) footerInstallAppBtn.addEventListener('click', handleInstallAppClick);
+
+    [closePwaModalBtn, okPwaModalBtn].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pwaModal.classList.add('hidden');
+        pwaModal.classList.remove('flex');
+      });
+    });
+
+    pwaModal.addEventListener('click', (e) => {
+      if (e.target === pwaModal) {
+        pwaModal.classList.add('hidden');
+        pwaModal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 2. FUNDO ANIMADO EM CANVAS: LANTERNAS FLUTUANTES DE ENROLADOS
+    // =========================================================================
+    (function initLanternSkyCanvas() {
+      const canvas = document.getElementById('lanternCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let lanterns = [];
+      let sparkles = [];
+      let started = false;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      function createLantern(randomY = true) {
+        const size = 12 + Math.random() * 17;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + size * 2,
+          w: size,
+          h: size * 1.38,
+          speedY: 0.2 + Math.random() * 0.4,
+          swayAmp: 0.25 + Math.random() * 0.45,
+          swayFreq: 0.008 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.32 + Math.random() * 0.4,
+          tint: Math.random() > 0.35 ? 'gold' : 'lilac'
+        };
+      }
+
+      function createSparkle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1 + Math.random() * 2.1,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.03
+        };
+      }
+
+      function setupEntities() {
+        const lanternCount = Math.min(24, Math.max(13, Math.floor(width / 68)));
+        lanterns = Array.from({ length: lanternCount }, () => createLantern(true));
+        sparkles = Array.from({ length: 34 }, () => createSparkle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const s of sparkles) {
+          s.phase += s.speed;
+          const opacity = 0.2 + ((Math.sin(s.phase) + 1) / 2) * 0.55;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(251, 191, 36, ${opacity})`;
+          ctx.fill();
+        }
+
+        for (let i = 0; i < lanterns.length; i++) {
+          const l = lanterns[i];
+          l.phase += l.swayFreq;
+          l.y -= l.speedY;
+          l.x += Math.sin(l.phase) * l.swayAmp;
+
+          if (l.y < -l.h * 2) {
+            lanterns[i] = createLantern(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(Math.sin(l.phase) * 0.06);
+
+          const glowRadius = l.h * 1.5;
+          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, glowRadius);
+          if (l.tint === 'gold') {
+            halo.addColorStop(0, `rgba(253, 224, 71, ${l.alpha * 0.75})`);
+            halo.addColorStop(0.5, `rgba(251, 191, 36, ${l.alpha * 0.28})`);
+            halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          } else {
+            halo.addColorStop(0, `rgba(233, 213, 255, ${l.alpha * 0.8})`);
+            halo.addColorStop(0.5, `rgba(192, 132, 252, ${l.alpha * 0.28})`);
+            halo.addColorStop(1, 'rgba(192, 132, 252, 0)');
+          }
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, glowRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          const bodyGrad = ctx.createLinearGradient(0, -l.h / 2, 0, l.h / 2);
+          bodyGrad.addColorStop(0, `rgba(254, 240, 138, ${l.alpha + 0.12})`);
+          bodyGrad.addColorStop(0.6, `rgba(251, 191, 36, ${l.alpha + 0.08})`);
+          bodyGrad.addColorStop(1, `rgba(245, 158, 11, ${l.alpha})`);
+
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.roundRect(-l.w / 2, -l.h / 2, l.w, l.h, 4);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, l.h * 0.22, l.w * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, l.alpha + 0.3)})`;
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      function boot() {
+        if (started) return;
+        started = true;
+        resize();
+        setupEntities();
+        animate();
+      }
+
+      window.addEventListener('resize', resize);
+      boot();
+    })();
+
+    // =========================================================================
+    // 3. PLAYER DE MÚSICA (./musica.mp3 + FALLBACK CAIXINHA DE MÚSICA WEB AUDIO)
+    // =========================================================================
+    const bgAudio = document.getElementById('bgAudio');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const musicStatusText = document.getElementById('musicStatusText');
+    const musicEqualizer = document.getElementById('musicEqualizer');
+
+    let isPlayingMusic = false;
+    let usingSynthFallback = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let synthNoteIdx = 0;
+
+    const gentleMelodyNotes = [
+      293.66, 369.99, 440.00, 587.33,
+      329.63, 392.00, 493.88, 659.25,
+      261.63, 329.63, 392.00, 523.25,
+      293.66, 369.99, 440.00, 554.37
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playMusicBoxNote(freq) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = 'triangle';
+      subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 2.5);
+      subOsc.stop(now + 2.5);
+    }
+
+    function startSynthFallback() {
+      usingSynthFallback = true;
+      if (!ensureAudioContext()) return;
+      if (synthTimer) clearInterval(synthTimer);
+      playMusicBoxNote(gentleMelodyNotes[synthNoteIdx % gentleMelodyNotes.length]);
+      synthNoteIdx++;
+      synthTimer = setInterval(() => {
+        if (!isPlayingMusic) return;
+        playMusicBoxNote(gentleMelodyNotes[synthNoteIdx % gentleMelodyNotes.length]);
+        synthNoteIdx++;
+      }, 950);
+    }
+
+    function stopSynthFallback() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function updateMusicUI(playing, subtitle) {
+      isPlayingMusic = playing;
+      if (playing) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        musicEqualizer.classList.add('animate-ping');
+        musicStatusText.textContent = subtitle || 'Tocando nossa música ✨';
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        musicEqualizer.classList.remove('animate-ping');
+        musicStatusText.textContent = subtitle || 'Música pausada';
+      }
+    }
+
+    async function startMusicPlayback() {
+      try {
+        bgAudio.volume = 0.65;
+        await bgAudio.play();
+        usingSynthFallback = false;
+        stopSynthFallback();
+        updateMusicUI(true, 'Tocando: The Last Day — Moby');
+      } catch (err) {
+        startSynthFallback();
+        updateMusicUI(true, 'Melodia suave ativa ✨');
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlayingMusic) {
+        if (!usingSynthFallback) {
+          bgAudio.pause();
+        } else {
+          stopSynthFallback();
+        }
+        updateMusicUI(false, 'Música pausada');
+      } else {
+        if (!usingSynthFallback && bgAudio.readyState >= 2) {
+          bgAudio.play().then(() => {
+            updateMusicUI(true, 'Tocando: The Last Day — Moby');
+          }).catch(() => {
+            startSynthFallback();
+            updateMusicUI(true, 'Melodia suave ativa ✨');
+          });
+        } else {
+          startMusicPlayback();
+        }
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', toggleMusic);
+
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const openStoryBtn = document.getElementById('openStoryBtn');
+
+    openStoryBtn.addEventListener('click', () => {
+      welcomeOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+      setTimeout(() => {
+        welcomeOverlay.style.display = 'none';
+        window.dispatchEvent(new Event('resize'));
+      }, 700);
+      startMusicPlayback().catch(() => {});
+    });
+
+    function playGentleChime(stepIndex = 0) {
+      try {
+        if (!ensureAudioContext()) return;
+        const freqs = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 1046.5];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const now = audioCtx.currentTime;
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freqs[stepIndex % freqs.length], now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 1.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. TEMPORIZADOR EM TEMPO REAL DESDE 22/05/2026 ÀS 21:04
+    // =========================================================================
+    const startDate = new Date('2026-05-22T21:04:00');
+
+    const cntMonths = document.getElementById('cntMonths');
+    const cntDays = document.getElementById('cntDays');
+    const cntHours = document.getElementById('cntHours');
+    const cntMinutes = document.getElementById('cntMinutes');
+    const cntSeconds = document.getElementById('cntSeconds');
+    const totalDaysBadge = document.getElementById('totalDaysBadge');
+    const timerHeadingLabel = document.getElementById('timerHeadingLabel');
+
+    function pad2(n) {
+      return String(Math.max(0, n)).padStart(2, '0');
+    }
+
+    function updateLiveTimer() {
+      const now = new Date();
+
+      if (now >= startDate) {
+        timerHeadingLabel.textContent = 'Nosso tempo juntos desde que nos conhecemos';
+
+        let years = now.getFullYear() - startDate.getFullYear();
+        let months = now.getMonth() - startDate.getMonth();
+        let totalMonths = years * 12 + months;
+
+        let anchor = new Date(
+          startDate.getFullYear(),
+          startDate.getMonth() + totalMonths,
+          startDate.getDate(),
+          startDate.getHours(),
+          startDate.getMinutes(),
+          startDate.getSeconds()
+        );
+
+        if (anchor > now) {
+          totalMonths--;
+          anchor = new Date(
+            startDate.getFullYear(),
+            startDate.getMonth() + totalMonths,
+            startDate.getDate(),
+            startDate.getHours(),
+            startDate.getMinutes(),
+            startDate.getSeconds()
+          );
+        }
+
+        let diffMs = now - anchor;
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        diffMs -= days * (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diffMs / (1000 * 60 * 60));
+        diffMs -= hours * (1000 * 60 * 60);
+
+        const minutes = Math.floor(diffMs / (1000 * 60));
+        diffMs -= minutes * (1000 * 60);
+
+        const seconds = Math.floor(diffMs / 1000);
+        const totalAbsoluteDays = Math.floor((now - startDate) / (1000 * 60 * 60 * 24));
+
+        cntMonths.textContent = totalMonths;
+        cntDays.textContent = days;
+        cntHours.textContent = pad2(hours);
+        cntMinutes.textContent = pad2(minutes);
+        cntSeconds.textContent = pad2(seconds);
+        totalDaysBadge.textContent = `${totalAbsoluteDays} dias iluminando a minha vida desde 22/05/2026 às 21:04`;
+      } else {
+        const diffMs = startDate - now;
+        const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+        const seconds = Math.floor((diffMs / 1000) % 60);
+
+        timerHeadingLabel.textContent = 'Contagem para o nosso momento especial (22/05/2026 às 21:04)';
+        cntMonths.textContent = Math.floor(totalDays / 30);
+        cntDays.textContent = totalDays % 30;
+        cntHours.textContent = pad2(hours);
+        cntMinutes.textContent = pad2(minutes);
+        cntSeconds.textContent = pad2(seconds);
+        totalDaysBadge.textContent = 'Nossa data eterna: 22/05/2026 às 21:04';
+      }
+    }
+
+    updateLiveTimer();
+    setInterval(updateLiveTimer, 1000);
+
+    // =========================================================================
+    // 5. SEÇÃO INTERATIVA: 7 BALÕES VOANDO QUE SE FUNDEM FORMANDO O SOL
+    // =========================================================================
+    const loveReasons = [
+      'A forma que você se importa com quem ama',
+      'Seu carinho e a forma de demonstrar amor',
+      'Seu amor com os bichinhos de estimação',
+      'Sua paixão por leitura',
+      'Seus olhos (os mais lindos que eu já vi)',
+      'Seu cabelo incrivelmente perfeito de todas as formas',
+      'Você toda por completa, não tem como falar todas suas qualidades'
+    ];
+
+    (function initFlyingBalloonsSky() {
+      const skyStage = document.getElementById('skyStage');
+      const skyCanvas = document.getElementById('skyStageCanvas');
+      const sCtx = skyCanvas.getContext('2d');
+      const balloonsLayer = document.getElementById('floatingBalloonsLayer');
+      const skyTopBadgeText = document.getElementById('skyTopBadgeText');
+      const skyReasonBadge = document.getElementById('skyReasonBadge');
+      const skyReasonText = document.getElementById('skyReasonText');
+      const mergedCoronaSun = document.getElementById('mergedCoronaSun');
+      const sunRaysSelector = document.getElementById('sunRaysSelector');
+      const resetBalloonsBtn = document.getElementById('resetBalloonsBtn');
+      const allReasonsUnlockedBox = document.getElementById('allReasonsUnlockedBox');
+      const allReasonsListGrid = document.getElementById('allReasonsListGrid');
+
+      const homeAnchors = [
+        { hx: 17, hy: 23 },
+        { hx: 50, hy: 19 },
+        { hx: 83, hy: 23 },
+        { hx: 31, hy: 40 },
+        { hx: 69, hy: 40 },
+        { hx: 19, hy: 57 },
+        { hx: 81, hy: 57 }
+      ];
+
+      let stageW = 0;
+      let stageH = 0;
+      let stars = [];
+      let burstParticles = [];
+      let balloons = [];
+      let clickedOrderCount = 0;
+      let skyPhase = 'floating'; // 'floating' | 'converging' | 'sun'
+      let convergeProgress = 0;
+      let sunTriggeredTimeout = null;
+
+      function resizeSkyCanvas() {
+        const rect = skyStage.getBoundingClientRect();
+        stageW = rect.width || 360;
+        stageH = rect.height || 560;
+        skyCanvas.width = stageW;
+        skyCanvas.height = stageH;
+
+        if (!stars.length) {
+          stars = Array.from({ length: 55 }, () => ({
+            rx: Math.random(),
+            ry: Math.random() * 0.78,
+            r: 0.9 + Math.random() * 1.9,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.02 + Math.random() * 0.04
+          }));
+        }
+      }
+
+      function spawnBurst(x, y, count = 22) {
+        const palette = ['#fef08a', '#fbbf24', '#f59e0b', '#e9d5ff', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 1.2 + Math.random() * 3.4;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 2 + Math.random() * 2.8,
+            alpha: 1,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function buildBalloonSVG(lit) {
+        const gradId = 'bGrad_' + Math.random().toString(36).slice(2, 8);
+        return `
+          <div class="relative flex flex-col items-center">
+            <svg class="w-12 h-16 sm:w-14 sm:h-[74px] overflow-visible" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="${gradId}" cx="50%" cy="62%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="35%" stop-color="#fef08a" />
+                  <stop offset="75%" stop-color="${lit ? '#fbbf24' : '#f59e0b'}" />
+                  <stop offset="100%" stop-color="${lit ? '#d97706' : '#b45309'}" />
+                </radialGradient>
+              </defs>
+              <circle cx="30" cy="38" r="${lit ? '31' : '24'}" fill="#fde047" opacity="${lit ? '0.38' : '0.18'}" />
+              <path d="M13 18 C13 10, 47 10, 47 18 L44 54 C44 59, 16 59, 16 54 Z" fill="url(#${gradId})" stroke="#fef3c7" stroke-width="1.6" />
+              <circle cx="30" cy="35" r="6.5" fill="${lit ? '#ffffff' : '#fef3c7'}" opacity="0.92" />
+              <path d="M30 24 L31.8 28.5 L28.2 28.5 Z M30 46 L31.8 41.5 L28.2 41.5 Z M19 35 L23.5 36.8 L23.5 33.2 Z M41 35 L36.5 36.8 L36.5 33.2 Z" fill="#f59e0b" opacity="0.85" />
+              <ellipse cx="30" cy="55.5" rx="13" ry="2.8" fill="#b45309" stroke="#fde68a" stroke-width="1" />
+              <circle cx="30" cy="56" r="${lit ? '5' : '3.5'}" fill="#ffffff" />
+            </svg>
+          </div>
+        `;
+      }
+
+      function populateUnlockedReasonsBelow() {
+        allReasonsListGrid.innerHTML = '';
+        loveReasons.forEach((phrase, idx) => {
+          const item = document.createElement('div');
+          item.className = `pastel-card-purple rounded-2xl p-4 flex items-center gap-3 ${idx === 6 ? 'sm:col-span-2' : ''}`;
+          item.innerHTML = `
+            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 to-purple-400 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+              ${idx + 1}
+            </span>
+            <p class="text-sm sm:text-base font-bold text-purple-950">${phrase}</p>
+          `;
+          allReasonsListGrid.appendChild(item);
+        });
+        allReasonsUnlockedBox.classList.remove('hidden');
+      }
+
+      function buildSunRayButtons() {
+        sunRaysSelector.innerHTML = '';
+        loveReasons.forEach((phrase, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold bg-amber-300/90 text-purple-950 border border-white shadow hover:scale-110 active:scale-95 transition';
+          b.textContent = idx + 1;
+          b.addEventListener('click', () => {
+            playGentleChime(idx);
+            skyReasonBadge.textContent = `☀️ Raio ${idx + 1} de 7 do Nosso Sol`;
+            skyReasonText.textContent = phrase;
+          });
+          sunRaysSelector.appendChild(b);
+        });
+      }
+
+      function createBalloons() {
+        if (sunTriggeredTimeout) {
+          clearTimeout(sunTriggeredTimeout);
+          sunTriggeredTimeout = null;
+        }
+        balloonsLayer.innerHTML = '';
+        balloonsLayer.classList.remove('hidden');
+        mergedCoronaSun.classList.add('hidden');
+        mergedCoronaSun.classList.remove('flex', 'sun-formed-anim');
+        allReasonsUnlockedBox.classList.add('hidden');
+
+        clickedOrderCount = 0;
+        skyPhase = 'floating';
+        convergeProgress = 0;
+
+        skyTopBadgeText.textContent = 'Toque nos balões flutuantes ✨ (0/7)';
+        skyReasonBadge.textContent = '✨ Toque em um balão voando acima ✨';
+        skyReasonText.textContent = 'Cada balão guarda uma coisa que eu amo e admiro em você...';
+
+        balloons = homeAnchors.map((anchor, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `Balão iluminado ${i + 1}`);
+          btn.className = 'flying-balloon-btn focus:outline-none';
+          btn.innerHTML = buildBalloonSVG(false);
+
+          const bObj = {
+            index: i,
+            el: btn,
+            lit: false,
+            hx: anchor.hx,
+            hy: anchor.hy,
+            x: (anchor.hx / 100) * (stageW || 360),
+            y: (anchor.hy / 100) * (stageH || 560),
+            startX: 0,
+            startY: 0,
+            ampX: 11 + (i % 3) * 5,
+            ampY: 9 + ((i + 1) % 3) * 4.5,
+            freqX: 0.0009 + i * 0.00014,
+            freqY: 0.0011 + (6 - i) * 0.00013,
+            phaseX: i * 1.15,
+            phaseY: i * 1.75
+          };
+
+          btn.addEventListener('click', () => handleBalloonTap(bObj));
+          balloonsLayer.appendChild(btn);
+          return bObj;
+        });
+      }
+
+      function handleBalloonTap(bObj) {
+        if (bObj.lit || skyPhase !== 'floating') return;
+
+        bObj.lit = true;
+        const phraseIndex = clickedOrderCount;
+        clickedOrderCount++;
+
+        bObj.el.classList.add('is-lit');
+        bObj.el.innerHTML = buildBalloonSVG(true);
+
+        playGentleChime(phraseIndex);
+        spawnBurst(bObj.x, bObj.y, 26);
+
+        skyTopBadgeText.textContent = `Toque nos balões flutuantes ✨ (${clickedOrderCount}/7)`;
+        skyReasonBadge.textContent = `🏮 Motivo ${clickedOrderCount} de 7`;
+        skyReasonText.textContent = loveReasons[phraseIndex];
+
+        if (clickedOrderCount === 7) {
+          skyTopBadgeText.textContent = 'Todos os 7 balões acesos! Olhe para o céu... ✨';
+          sunTriggeredTimeout = setTimeout(() => {
+            balloons.forEach((b) => {
+              b.startX = b.x;
+              b.startY = b.y;
+            });
+            skyPhase = 'converging';
+            convergeProgress = 0;
+          }, 1850);
+        }
+      }
+
+      function completeSunFormation() {
+        skyPhase = 'sun';
+        balloonsLayer.classList.add('hidden');
+
+        const centerX = stageW * 0.5;
+        const centerY = stageH * 0.39;
+        spawnBurst(centerX, centerY, 55);
+        playGentleChime(6);
+
+        skyTopBadgeText.textContent = '☀️ Nosso Sol de Corona Completo (7/7) ✨';
+        buildSunRayButtons();
+        mergedCoronaSun.classList.remove('hidden');
+        mergedCoronaSun.classList.add('flex', 'sun-formed-anim');
+        populateUnlockedReasonsBelow();
+      }
+
+      function animateSky(timestamp) {
+        if (!stageW || !stageH) resizeSkyCanvas();
+        sCtx.clearRect(0, 0, stageW, stageH);
+
+        for (const st of stars) {
+          st.phase += st.speed;
+          const alpha = 0.22 + ((Math.sin(st.phase) + 1) / 2) * 0.65;
+          sCtx.beginPath();
+          sCtx.arc(st.rx * stageW, st.ry * stageH, st.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(254, 243, 199, ${alpha})`;
+          sCtx.fill();
+        }
+
+        const sunCenterX = stageW * 0.5;
+        const sunCenterY = stageH * 0.39;
+
+        if (skyPhase === 'floating') {
+          const minX = 36;
+          const maxX = stageW - 36;
+          const minY = 66;
+          const maxY = stageH - 155;
+
+          for (let i = 0; i < balloons.length; i++) {
+            const b = balloons[i];
+            const baseX = (b.hx / 100) * stageW;
+            const baseY = (b.hy / 100) * stageH;
+
+            let targetX = baseX + Math.sin(timestamp * b.freqX + b.phaseX) * b.ampX;
+            let targetY = baseY + Math.cos(timestamp * b.freqY + b.phaseY) * b.ampY;
+
+            targetX = Math.max(minX, Math.min(maxX, targetX));
+            targetY = Math.max(minY, Math.min(maxY, targetY));
+
+            b.x = targetX;
+            b.y = targetY;
+
+            const tilt = Math.sin(timestamp * b.freqX + b.phaseX) * 5;
+            b.el.style.left = `${b.x}px`;
+            b.el.style.top = `${b.y}px`;
+            b.el.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(2)}deg) scale(${b.lit ? 1.08 : 1})`;
+          }
+
+          const litBalloons = balloons.filter((b) => b.lit);
+          if (litBalloons.length > 1) {
+            sCtx.save();
+            sCtx.strokeStyle = 'rgba(253, 224, 71, 0.28)';
+            sCtx.lineWidth = 1.4;
+            sCtx.setLineDash([4, 5]);
+            sCtx.beginPath();
+            sCtx.moveTo(litBalloons[0].x, litBalloons[0].y);
+            for (let k = 1; k < litBalloons.length; k++) {
+              sCtx.lineTo(litBalloons[k].x, litBalloons[k].y);
+            }
+            sCtx.stroke();
+            sCtx.restore();
+          }
+        } else if (skyPhase === 'converging') {
+          convergeProgress = Math.min(1, convergeProgress + 0.014);
+          const ease = convergeProgress < 0.5
+            ? 4 * convergeProgress * convergeProgress * convergeProgress
+            : 1 - Math.pow(-2 * convergeProgress + 2, 3) / 2;
+
+          const glowR = 25 + ease * 85;
+          const centerHalo = sCtx.createRadialGradient(sunCenterX, sunCenterY, 4, sunCenterX, sunCenterY, glowR);
+          centerHalo.addColorStop(0, `rgba(255, 255, 255, ${0.85 * ease})`);
+          centerHalo.addColorStop(0.45, `rgba(253, 224, 71, ${0.6 * ease})`);
+          centerHalo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          sCtx.fillStyle = centerHalo;
+          sCtx.beginPath();
+          sCtx.arc(sunCenterX, sunCenterY, glowR, 0, Math.PI * 2);
+          sCtx.fill();
+
+          for (const b of balloons) {
+            b.x = b.startX + (sunCenterX - b.startX) * ease;
+            b.y = b.startY + (sunCenterY - b.startY) * ease;
+
+            sCtx.save();
+            sCtx.strokeStyle = `rgba(254, 240, 138, ${0.35 + ease * 0.5})`;
+            sCtx.lineWidth = 2.2;
+            sCtx.beginPath();
+            sCtx.moveTo(b.x, b.y);
+            sCtx.lineTo(sunCenterX, sunCenterY);
+            sCtx.stroke();
+            sCtx.restore();
+
+            const shrink = 1.08 - ease * 0.55;
+            b.el.style.left = `${b.x}px`;
+            b.el.style.top = `${b.y}px`;
+            b.el.style.opacity = String(Math.max(0.15, 1 - ease * 0.7));
+            b.el.style.transform = `translate(-50%, -50%) scale(${shrink.toFixed(2)})`;
+          }
+
+          if (convergeProgress >= 1) {
+            completeSunFormation();
+          }
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.alpha -= 0.022;
+
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          sCtx.save();
+          sCtx.globalAlpha = p.alpha;
+          sCtx.fillStyle = p.color;
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.restore();
+        }
+
+        requestAnimationFrame(animateSky);
+      }
+
+      resetBalloonsBtn.addEventListener('click', () => {
+        playGentleChime(2);
+        createBalloons();
+      });
+
+      window.addEventListener('resize', resizeSkyCanvas);
+      resizeSkyCanvas();
+      createBalloons();
+      requestAnimationFrame(animateSky);
+    })();
+
+    // =========================================================================
+    // 6. GALERIA DE 7 FOTOS (2 LADO A LADO + 7ª CENTRALIZADA EMBAIXO)
+    // =========================================================================
+    const photoCaptions = [
+      'Nosso Momento 1 💜',
+      'Nosso Momento 2 ✨',
+      'Nosso Momento 3 ☀️',
+      'Nosso Momento 4 💙',
+      'Nosso Momento 5 🏮',
+      'Nosso Momento 6 👑',
+      'Nosso Momento 7 💫'
+    ];
+
+    const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1', '-rotate-1', 'rotate-1', 'rotate-0'];
+
+    function getPastelSvgPlaceholder(index) {
+      const isEven = index % 2 === 0;
+      const bg1 = isEven ? '#e0f2fe' : '#f3e8ff';
+      const bg2 = isEven ? '#ede9fe' : '#dbeafe';
+      const accent = isEven ? '#60a5fa' : '#c084fc';
+      return `
+        <svg viewBox="0 0 400 440" class="w-full aspect-[4/5] object-cover rounded-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phGrad${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}" />
+              <stop offset="100%" stop-color="${bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="440" fill="url(#phGrad${index})" />
+          <circle cx="200" cy="165" r="70" fill="#fef3c7" opacity="0.78" />
+          <circle cx="200" cy="165" r="28" fill="#fbbf24" />
+          <g fill="#f59e0b" opacity="0.85">
+            <polygon points="200,106 206,130 194,130" />
+            <polygon points="200,224 206,200 194,200" />
+            <polygon points="141,165 165,171 165,159" />
+            <polygon points="259,165 235,171 235,159" />
+            <polygon points="158,123 178,137 171,144" />
+            <polygon points="242,207 222,193 229,186" />
+            <polygon points="242,123 229,144 222,137" />
+            <polygon points="158,207 171,186 178,193" />
+          </g>
+          <rect x="78" y="92" width="22" height="30" rx="5" fill="#fde68a" stroke="#fbbf24" stroke-width="1.5" />
+          <rect x="300" y="106" width="20" height="27" rx="5" fill="#fde68a" stroke="#fbbf24" stroke-width="1.5" />
+          <rect x="112" y="242" width="16" height="22" rx="4" fill="${accent}" opacity="0.45" />
+          <rect x="278" y="232" width="18" height="24" rx="4" fill="${accent}" opacity="0.45" />
+          <text x="200" y="312" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="34" fill="#4c1d95">Foto ${index}</text>
+          <text x="200" y="346" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="16" fill="#6b21a8" opacity="0.85">foto${index}.jpg</text>
+          <text x="200" y="372" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="600" font-size="13" fill="#7e22ce" opacity="0.72">Kauã &amp; Julia</text>
+        </svg>
+      `;
+    }
+
+    const photoGrid = document.getElementById('photoGrid');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxMediaWrap = document.getElementById('lightboxMediaWrap');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    function createPolaroidCardElement(i) {
+      const card = document.createElement('button');
+      card.type = 'button';
+
+      const widthClass = i === 7
+        ? 'w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.75rem)]'
+        : 'w-full';
+
+      card.className = `polaroid-card text-left ${widthClass} focus:outline-none ${tilts[i - 1]}`;
+
+      const imgSrc = `./foto${i}.jpg`;
+      const caption = photoCaptions[i - 1];
+
+      const mediaContainer = document.createElement('div');
+      mediaContainer.className = 'w-full aspect-[4/5] rounded-xl overflow-hidden bg-purple-50 relative';
+
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = `Memória ${i} de Kauã e Julia`;
+      img.loading = 'lazy';
+      img.className = 'w-full h-full object-cover rounded-xl transition-transform duration-500 hover:scale-105';
+
+      let usingFallbackSvg = false;
+      img.onerror = () => {
+        usingFallbackSvg = true;
+        mediaContainer.innerHTML = getPastelSvgPlaceholder(i);
+      };
+
+      mediaContainer.appendChild(img);
+
+      const label = document.createElement('p');
+      label.className = 'mt-2.5 sm:mt-3 text-center romantic-title font-bold text-purple-950 text-lg sm:text-2xl leading-none';
+      label.textContent = caption;
+
+      card.appendChild(mediaContainer);
+      card.appendChild(label);
+
+      card.addEventListener('click', () => {
+        lightboxMediaWrap.innerHTML = '';
+        if (usingFallbackSvg) {
+          lightboxMediaWrap.innerHTML = getPastelSvgPlaceholder(i);
+        } else {
+          const fullImg = document.createElement('img');
+          fullImg.src = `./foto${i}.jpg`;
+          fullImg.alt = caption;
+          fullImg.className = 'max-h-[70vh] w-auto object-contain rounded-xl';
+          lightboxMediaWrap.appendChild(fullImg);
+        }
+        lightboxCaption.textContent = caption;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      });
+
+      return card;
+    }
+
+    function renderGallery() {
+      photoGrid.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        photoGrid.appendChild(createPolaroidCardElement(i));
+      }
+      const seventhWrapper = document.createElement('div');
+      seventhWrapper.className = 'col-span-2 flex justify-center';
+      seventhWrapper.appendChild(createPolaroidCardElement(7));
+      photoGrid.appendChild(seventhWrapper);
+    }
+
+    renderGallery();
+
+    closeLightboxBtn.addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    });
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 7. QUIZ DO CASAL (5 PERGUNTAS — KAUÃ COM TIL & 5ª COM TODAS CORRETAS)
+    // =========================================================================
+    const quizData = [
+      {
+        question: 'Qual a série preferida de Julia?',
+        options: ['Stranger Things', 'Pretty Little Liars', 'Vampire Diaries', 'Supernatural'],
+        correctIndices: [1],
+        successMsg: 'Acertou! Pretty Little Liars é insuperável pra minha princesa! 💜'
+      },
+      {
+        question: 'Qual a série favorita de Kauã?',
+        options: ['Smallville', 'Supernatural', 'O Mentalista', 'Dexter'],
+        correctIndices: [0],
+        successMsg: 'Isso mesmo! Smallville no topo sempre! ✨'
+      },
+      {
+        question: 'Qual o maior medo de Julia?',
+        options: ['Cachorro', 'Gato', 'Cavalo', 'Sapo'],
+        correctIndices: [3],
+        successMsg: 'Passa longe do sapo! Eu te protejo sempre kkkkk 💜'
+      },
+      {
+        question: 'Qual o chocolate favorito de Julia?',
+        options: ['Sonho de Valsa', 'Diamante Negro', 'La Creme', 'Ouro Branco'],
+        correctIndices: [2],
+        successMsg: 'La Creme! Já fica anotado para os próximos mimos da minha princesa 🍫'
+      },
+      {
+        question: 'Eu te amo?',
+        options: ['Gastou a pergunta', 'Obviamente', 'Com toda certeza', 'Muito!!!'],
+        correctIndices: [0, 1, 2, 3],
+        successMsg: 'Todas estão certas! Eu te amo mais do que tudo nessa vida! 💜✨'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
+    const quizStepLabel = document.getElementById('quizStepLabel');
+    const quizScoreLabel = document.getElementById('quizScoreLabel');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const quizQuestionBox = document.getElementById('quizQuestionBox');
+    const quizQuestionText = document.getElementById('quizQuestionText');
+    const quizOptionsList = document.getElementById('quizOptionsList');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const quizNextBtn = document.getElementById('quizNextBtn');
+    const quizResultBox = document.getElementById('quizResultBox');
+    const quizResultTitle = document.getElementById('quizResultTitle');
+    const quizResultMessage = document.getElementById('quizResultMessage');
+    const quizRestartBtn = document.getElementById('quizRestartBtn');
+
+    function loadQuizQuestion() {
+      answeredCurrent = false;
+      const item = quizData[currentQuizIdx];
+
+      quizStepLabel.textContent = `Pergunta ${currentQuizIdx + 1} de ${quizData.length}`;
+      quizScoreLabel.textContent = `Acertos: ${quizScore}`;
+      quizProgressBar.style.width = `${((currentQuizIdx + 1) / quizData.length) * 100}%`;
+
+      quizQuestionText.textContent = item.question;
+      quizFeedback.className = 'hidden mt-4 p-3.5 rounded-xl text-sm font-bold text-center';
+      quizNextBtn.classList.add('hidden');
+      quizOptionsList.innerHTML = '';
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-white/90 border-2 border-purple-200 text-purple-950 hover:border-purple-400 hover:bg-purple-50/70 transition-all flex items-center justify-between';
+        btn.innerHTML = `
+          <span>${optText}</span>
+          <span class="opt-status text-base"></span>
+        `;
+
+        btn.addEventListener('click', () => handleQuizAnswer(idx));
+        quizOptionsList.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = quizData[currentQuizIdx];
+      const isCorrect = item.correctIndices.includes(selectedIndex);
+      const allButtons = quizOptionsList.querySelectorAll('button');
+
+      if (isCorrect) {
+        quizScore++;
+        quizScoreLabel.textContent = `Acertos: ${quizScore}`;
+        playGentleChime(currentQuizIdx + 2);
+      }
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const statusSpan = btn.querySelector('.opt-status');
+        if (item.correctIndices.includes(idx)) {
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-emerald-50 border-2 border-emerald-400 text-emerald-900 flex items-center justify-between';
+          statusSpan.textContent = '✅';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-900 flex items-center justify-between';
+          statusSpan.textContent = '❌';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      if (isCorrect) {
+        quizFeedback.textContent = item.successMsg;
+        quizFeedback.className = 'mt-4 p-3.5 rounded-xl text-sm font-bold text-center bg-purple-100/90 text-purple-900 border border-purple-300';
+      } else {
+        const rightAnswer = item.options[item.correctIndices[0]];
+        quizFeedback.textContent = `Quase! A resposta certa era: ${rightAnswer} 💜`;
+        quizFeedback.className = 'mt-4 p-3.5 rounded-xl text-sm font-bold text-center bg-sky-100/90 text-sky-900 border border-sky-300';
+      }
+
+      quizNextBtn.textContent = currentQuizIdx === quizData.length - 1 ? 'Ver Resultado Final ✨' : 'Próxima Pergunta →';
+      quizNextBtn.classList.remove('hidden');
+    }
+
+    quizNextBtn.addEventListener('click', () => {
+      if (currentQuizIdx < quizData.length - 1) {
+        currentQuizIdx++;
+        loadQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    });
+
+    function showQuizResults() {
+      quizQuestionBox.classList.add('hidden');
+      quizResultBox.classList.remove('hidden');
+
+      if (quizScore === quizData.length) {
+        quizResultTitle.textContent = `Perfeito! ${quizScore} de ${quizData.length} Acertos!`;
+        quizResultMessage.textContent = 'Nota mil pra minha princesa! Você conhece cada detalhe de nós dois perfeitamente!';
+      } else if (quizScore >= 3) {
+        quizResultTitle.textContent = `Mandou Muito Bem! ${quizScore} de ${quizData.length}!`;
+        quizResultMessage.textContent = 'A gente se completa demais! Amo cada mania, gosto e detalhe nosso.';
+      } else {
+        quizResultTitle.textContent = `Você Fez ${quizScore} de ${quizData.length}!`;
+        quizResultMessage.textContent = 'O que mais importa é que a última pergunta nunca tem resposta errada: eu te amo demais!';
+      }
+    }
+
+    quizRestartBtn.addEventListener('click', () => {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      quizResultBox.classList.add('hidden');
+      quizQuestionBox.classList.remove('hidden');
+      loadQuizQuestion();
+    });
+
+    loadQuizQuestion();
+
+    // =========================================================================
+    // 8. PERGUNTA FINAL (BOTÃO "NÃO" IMPOSSÍVEL + CELEBRAÇÃO "Minha Princesa!")
+    // =========================================================================
+    const noBtn = document.getElementById('noBtn');
+    const yesForeverBtn = document.getElementById('yesForeverBtn');
+    const dodgeZone = document.getElementById('dodgeZone');
+    const noDodgeHint = document.getElementById('noDodgeHint');
+    const questionPromptContent = document.getElementById('questionPromptContent');
+    const yesCelebrationBox = document.getElementById('yesCelebrationBox');
+
+    const playfulDodgeMessages = [
+      'Ops, botão errado! kkkkk 💜',
+      'Nem tente kkkkk!',
+      'Só vale o Sim, minha princesa! 👑',
+      'Esse botão está proibido no reino de Corona! ☀️',
+      'Quase! Mas o Sim ali do lado é bem mais bonito ✨',
+      'Pode tentar mil vezes que ele não deixa kkkkk 💙'
+    ];
+    let dodgeCount = 0;
+
+    function placeInitialNoButton() {
+      if (dodgeCount > 0) return;
+      const zoneRect = dodgeZone.getBoundingClientRect();
+      const yesRect = yesForeverBtn.getBoundingClientRect();
+      if (!zoneRect.width || !zoneRect.height) return;
+      const btnWidth = noBtn.offsetWidth || 72;
+      const btnHeight = noBtn.offsetHeight || 40;
+      const yesRightRel = (yesRect.left - zoneRect.left) + yesRect.width;
+      const idealLeft = Math.min(zoneRect.width - btnWidth - 10, Math.max(10, yesRightRel + 12));
+      const idealTop = Math.max(10, (zoneRect.height - btnHeight) / 2);
+      noBtn.style.left = `${idealLeft}px`;
+      noBtn.style.top = `${idealTop}px`;
+    }
+
+    window.addEventListener('resize', placeInitialNoButton);
+    setTimeout(placeInitialNoButton, 80);
+
+    function moveNoButtonAway(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const zoneRect = dodgeZone.getBoundingClientRect();
+      const yesRect = yesForeverBtn.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth || 76;
+      const btnHeight = noBtn.offsetHeight || 40;
+      const pad = 10;
+
+      const maxX = Math.max(pad, zoneRect.width - btnWidth - pad);
+      const maxY = Math.max(pad, zoneRect.height - btnHeight - pad);
+
+      const yesRelLeft = yesRect.left - zoneRect.left;
+      const yesRelTop = yesRect.top - zoneRect.top;
+      const yesRelRight = yesRelLeft + yesRect.width;
+      const yesRelBottom = yesRelTop + yesRect.height;
+
+      let candidateX = pad;
+      let candidateY = pad;
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const rx = pad + Math.random() * (maxX - pad);
+        const ry = pad + Math.random() * (maxY - pad);
+
+        const overlapsYes = !(
+          rx + btnWidth + 8 < yesRelLeft ||
+          rx - 8 > yesRelRight ||
+          ry + btnHeight + 8 < yesRelTop ||
+          ry - 8 > yesRelBottom
+        );
+
+        const currentLeft = parseFloat(noBtn.style.left) || 0;
+        const currentTop = parseFloat(noBtn.style.top) || 0;
+        const movedEnough = Math.hypot(rx - currentLeft, ry - currentTop) > 45;
+
+        if (!overlapsYes && movedEnough) {
+          candidateX = rx;
+          candidateY = ry;
+          break;
+        }
+        candidateX = rx;
+        candidateY = ry;
+      }
+
+      noBtn.style.left = `${Math.min(maxX, Math.max(pad, candidateX))}px`;
+      noBtn.style.top = `${Math.min(maxY, Math.max(pad, candidateY))}px`;
+
+      noDodgeHint.textContent = playfulDodgeMessages[dodgeCount % playfulDodgeMessages.length];
+      dodgeCount++;
+    }
+
+    ['mouseenter', 'mouseover', 'pointerover', 'pointerdown', 'touchstart', 'mousedown', 'click', 'focus'].forEach((evtName) => {
+      noBtn.addEventListener(evtName, moveNoButtonAway, { passive: false });
+    });
+
+    function launchRomanticCelebration() {
+      const celCanvas = document.getElementById('celebrationCanvas');
+      celCanvas.classList.remove('hidden');
+      const cCtx = celCanvas.getContext('2d');
+      celCanvas.width = window.innerWidth;
+      celCanvas.height = window.innerHeight;
+
+      const colors = ['#c084fc', '#9333ea', '#93c5fd', '#60a5fa', '#fbbf24', '#fde68a', '#f472b6'];
+      const particles = Array.from({ length: 95 }, () => ({
+        x: Math.random() * celCanvas.width,
+        y: -20 - Math.random() * celCanvas.height * 0.6,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 1.8 + Math.random() * 3.2,
+        size: 10 + Math.random() * 12,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.06,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        kind: Math.random() > 0.4 ? 'heart' : 'lantern'
+      }));
+
+      let frames = 0;
+      function drawHeart(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.4);
+        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.6, 0, s * 1.5);
+        ctx.bezierCurveTo(s * 1.6, s * 0.6, s, -s * 0.5, 0, s * 0.4);
+        ctx.fill();
+      }
+
+      function tick() {
+        frames++;
+        cCtx.clearRect(0, 0, celCanvas.width, celCanvas.height);
+
+        let active = 0;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y < celCanvas.height + 40) active++;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+
+          if (p.kind === 'heart') {
+            drawHeart(cCtx, p.size, p.color);
+          } else {
+            cCtx.fillStyle = '#fde68a';
+            cCtx.strokeStyle = '#fbbf24';
+            cCtx.lineWidth = 1.5;
+            cCtx.beginPath();
+            cCtx.roundRect(-p.size * 0.35, -p.size * 0.48, p.size * 0.7, p.size * 0.96, 3);
+            cCtx.fill();
+            cCtx.stroke();
+          }
+
+          cCtx.restore();
+        }
+
+        if (active > 0 && frames < 420) {
+          requestAnimationFrame(tick);
+        } else {
+          celCanvas.classList.add('hidden');
+        }
+      }
+
+      tick();
+    }
+
+    yesForeverBtn.addEventListener('click', () => {
+      playGentleChime(6);
+      questionPromptContent.classList.add('hidden');
+      yesCelebrationBox.classList.remove('hidden');
+      launchRomanticCelebration();
+    });
+  </script>
+</body>
+</html>
